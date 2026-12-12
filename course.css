@@ -85,13 +85,52 @@ main { min-width: 0; padding: clamp(20px,4vw,52px); }
 .concept-map div { background: var(--pale); padding: 11px 13px; border-radius: 8px; }
 .concept-map dt { font-weight: 750; }
 .concept-map dd { margin: 4px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.48; }
-.insight, .prediction, .answer { padding: 15px 18px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.insight, .prediction, .answer, .callout { padding: 15px 18px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
 .insight { border-left: 4px solid #518762; }
 .insight p, .answer p { margin: 5px 0 0; }
+.insight strong { display: block; margin-bottom: 4px; }
 .prediction { margin-bottom: 32px; background: var(--pale); }
 .prediction-options, .lesson-footer, .lesson-footer div { display: flex; gap: 9px; flex-wrap: wrap; }
 .prediction button[aria-pressed="true"] { background: var(--forest); color: #fff; }
 .prediction-result { margin: 13px 0 0; }
+.callout { margin: 14px 0; border-left: 4px solid #518762; background: var(--pale); }
+.callout.warning { border-left-color: #c58a2a; background: #fbf4e4; }
+.callout.note { border-left-color: #2f6da3; background: #eef5fb; }
+.callout p { margin: 4px 0 0; }
+.callout-title { display: block; margin-bottom: 2px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.meta-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--pale); font-size: .82rem; font-weight: 600; color: var(--muted); }
+code { background: #e9efe5; padding: 1px 6px; border-radius: 4px; font: .88em/1 var(--mono); }
+pre code { background: transparent; padding: 0; }
+.example-block { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
+.example-block > h2 { margin-top: 0; }
+.steps { padding-left: 1.3em; margin: 14px 0 20px; display: grid; gap: 14px; }
+.steps > li { padding-left: 4px; }
+.steps > li::marker { font-weight: 700; color: var(--forest); }
+.steps p { margin: 0 0 4px; }
+.step-do { font-weight: 600; }
+.step-expect, .step-why { font-size: .93rem; color: var(--muted); }
+.step-expect span, .step-why span { font-weight: 700; color: var(--ink); margin-right: 4px; }
+.experiment-goal, .experiment-setup, .experiment-verify, .experiment-cleanup { background: var(--pale); padding: 10px 13px; border-radius: 8px; margin: 10px 0; }
+.experiment-goal { border-left: 3px solid var(--forest); }
+.experiment-verify { border-left: 3px solid #518762; }
+.experiment-cleanup { border-left: 3px solid #c58a2a; background: #fbf4e4; }
+.pitfalls { display: grid; gap: 12px; margin-top: 10px; }
+.pitfall { border: 1px solid #ecd6a8; background: #fbf7ea; border-radius: 10px; padding: 14px 16px; }
+.pitfall p { margin: 3px 0; font-size: .95rem; }
+.pitfall-symptom span, .pitfall-cause span, .pitfall-fix span { font-weight: 700; color: var(--forest); margin-right: 4px; }
+.source-list { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.source-list .kicker { margin: 0 0 6px; }
+.references { margin: 0; padding-left: 1.2em; }
+.references li { margin: 4px 0; }
+.references a { font-weight: 600; }
+.pedagogy { margin: 38px 0 0; }
+.pedagogy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 10px 0 0; list-style: none; counter-reset: ped; }
+.pedagogy-grid li { counter-increment: ped; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; position: relative; }
+.pedagogy-grid li::before { content: counter(ped, decimal-leading-zero); position: absolute; top: 12px; right: 14px; font: 700 .85rem/1 var(--mono); color: var(--muted); }
+.pedagogy-grid h3 { margin: 0 0 4px; font-size: 1.04rem; }
+.pedagogy-grid p { margin: 0; color: var(--muted); font-size: .92rem; }
+.prereq { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
 .terminal { overflow: hidden; border-radius: 10px; background: #102923; color: #eef8ed; }
 .terminal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #1c4036; padding: 8px 13px; font-size: .89rem; }
 .terminal-top button { border: 1px solid #91b5a4; border-radius: 6px; color: inherit; background: transparent; padding: 4px 9px; }

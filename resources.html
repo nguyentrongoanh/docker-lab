@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071412">
+  <meta name="description" content="Lộ trình 30 ngày học Docker trên macOS với OrbStack cho QA/SDET.">
+  <title>Docker Lab — 30 ngày với OrbStack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#roadmap">Bỏ qua đến lộ trình</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Docker Lab — về khóa học"><span class="brand-mark">DL</span><span>VỀ KHÓA HỌC</span></a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#roadmap">Lộ trình</a><a href="#projects">Dự án</a><a href="#labs">Failure Labs</a><a href="#commands">Câu lệnh</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">MACOS · ORBSTACK · QA/SDET</p>
+        <h1>Học Docker bằng cách<br><em>làm hệ thống hỏng.</em></h1>
+        <p class="lede">Lộ trình 30 ngày từ container đầu tiên đến môi trường automation test tái sử dụng. Không học thuộc lệnh — học cách quan sát, đặt giả thuyết và tìm root cause.</p>
+        <div class="hero-actions"><a class="button primary" href="#roadmap">Bắt đầu ngày 01</a><button class="button secondary" id="resumeBtn">Tiếp tục bài đang học</button></div>
+        <div class="signal-row" aria-label="Thông tin khóa học"><span>30 ngày</span><span>5 dự án thật</span><span>10 failure lab</span><span>≈ 60–90 phút/ngày</span></div>
+      </div>
+      <aside class="progress-card" aria-label="Tiến độ học">
+        <div class="progress-head"><span>TIẾN ĐỘ CỦA BẠN</span><strong id="progressPercent">0%</strong></div>
+        <div class="progress-ring" id="progressRing"><div><b id="doneCount">0</b><span>/ 30 ngày</span></div></div>
+        <div class="progress-bar"><i id="progressBar"></i></div>
+        <p id="nextLesson">Bắt đầu với cách OrbStack kết nối Docker CLI.</p>
+        <button class="text-button" id="resetProgress">Đặt lại tiến độ</button>
+      </aside>
+    </section>
+
+    <section class="principle">
+      <div class="wrap principle-grid"><div><span>01</span><strong>BIẾT SỬ DỤNG</strong><p>Chạy, dừng, build và đọc cấu hình.</p></div><div><span>02</span><strong>HIỂU CƠ CHẾ</strong><p>Process, filesystem, network và storage.</p></div><div><span>03</span><strong>TỰ XỬ LÝ SỰ CỐ</strong><p>Khoanh vùng lỗi dựa trên bằng chứng.</p></div></div>
+    </section>
+
+    <section class="section wrap" id="roadmap">
+      <div class="section-head"><div><p class="eyebrow">ROADMAP 30 NGÀY</p><h2>Mỗi ngày một lát cắt nhỏ.<br>Mỗi tuần một năng lực mới.</h2></div><div class="filter" role="group" aria-label="Lọc bài học"><button class="active" data-week="all">Tất cả</button><button data-week="1">Tuần 1</button><button data-week="2">Tuần 2</button><button data-week="3">Tuần 3</button><button data-week="4">Tuần 4</button></div></div>
+      <div class="roadmap-grid" id="lessonGrid"></div>
+    </section>
+
+    <section class="section dark" id="architecture">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">KIẾN TRÚC TRỌNG TÂM</p><h2>Example Voting App:<br>5 service, một luồng dữ liệu.</h2></div><p class="section-note">Chạm vào từng service để xem vai trò. Database không cần mở port ra máy Mac vì các container giao tiếp qua mạng nội bộ.</p></div>
+        <div class="arch-layout">
+          <div class="diagram" id="diagram" aria-label="Sơ đồ kiến trúc Example Voting App">
+            <button class="node frontend active" data-node="vote"><span>PYTHON</span>Vote UI<small>:8080</small></button>
+            <button class="node queue" data-node="redis"><span>QUEUE</span>Redis<small>:6379 internal</small></button>
+            <button class="node worker" data-node="worker"><span>.NET</span>Worker<small>background</small></button>
+            <button class="node database" data-node="db"><span>DATA</span>PostgreSQL<small>:5432 internal</small></button>
+            <button class="node result" data-node="result"><span>NODE.JS</span>Result UI<small>:8081</small></button>
+            <svg viewBox="0 0 900 360" aria-hidden="true"><path d="M180 90 H350"/><path d="M450 90 H610"/><path d="M700 130 V235 H540"/><path d="M430 130 V235 H300"/><circle cx="350" cy="90" r="5"/><circle cx="610" cy="90" r="5"/></svg>
+          </div>
+          <aside class="arch-info"><p class="eyebrow" id="nodeType">PYTHON · WEB</p><h3 id="nodeTitle">Vote UI</h3><p id="nodeDescription">Nhận lựa chọn của người dùng rồi đẩy message vào Redis. Đây là nơi bạn quan sát port mapping từ macOS vào container.</p><code id="nodeCommand">docker compose logs -f vote</code><button class="copy-inline" data-copy-target="nodeCommand">Sao chép lệnh</button></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects">
+      <div class="section-head"><div><p class="eyebrow">PROJECT LIBRARY</p><h2>Năm dự án, tăng dần độ khó.</h2></div><p class="section-note">Repository thật, tài liệu thật và mục tiêu đầu ra rõ ràng. Thời lượng là ước tính cho người mới học 60–90 phút mỗi ngày.</p></div>
+      <div class="project-list">
+        <article class="project"><div class="project-index">01</div><div><div class="meta"><span>1/5 DỄ</span><span>2–3 NGÀY</span></div><h3>Awesome Compose</h3><p>Các mẫu chính thức, bắt đầu với Flask + Redis để hiểu image, container, Dockerfile và port mapping.</p><div class="tags"><span>Dockerfile</span><span>Compose</span><span>Ports</span></div></div><a href="https://github.com/docker/awesome-compose" target="_blank" rel="noopener">Mở GitHub ↗</a></article>
+        <article class="project"><div class="project-index">02</div><div><div class="meta"><span>2/5</span><span>3–4 NGÀY</span></div><h3>Getting Started Todo App</h3><p>Ứng dụng học Docker có frontend, backend và database. Phù hợp để thấy bind mount, cache và multi-stage build hoạt động.</p><div class="tags"><span>Volumes</span><span>Build cache</span><span>Multi-stage</span></div></div><a href="https://github.com/docker/getting-started-todo-app" target="_blank" rel="noopener">Mở GitHub ↗</a></article>
+        <article class="project"><div class="project-index">03</div><div><div class="meta"><span>2/5</span><span>2–3 NGÀY</span></div><h3>Uptime Kuma</h3><p>Một dịch vụ monitoring thực tế để luyện persistence, restart policy, health monitoring và backup dữ liệu.</p><div class="tags"><span>Storage</span><span>Lifecycle</span><span>Backup</span></div></div><a href="https://github.com/louislam/uptime-kuma" target="_blank" rel="noopener">Mở GitHub ↗</a></article>
+        <article class="project featured"><div class="project-index">04</div><div><div class="meta"><span>3/5 · ƯU TIÊN</span><span>5–7 NGÀY</span></div><h3>Example Voting App</h3><p>Hệ thống phân tán Python, Node.js, .NET, Redis và PostgreSQL — phòng tập hoàn hảo cho networking và troubleshooting.</p><div class="tags"><span>DNS</span><span>Queue</span><span>Healthcheck</span></div></div><a href="https://github.com/dockersamples/example-voting-app" target="_blank" rel="noopener">Mở GitHub ↗</a></article>
+        <article class="project"><div class="project-index">05</div><div><div class="meta"><span>4/5</span><span>7–10 NGÀY</span></div><h3>Full Stack FastAPI Template</h3><p>Stack dài hạn cho QA automation: React, FastAPI, PostgreSQL, migration, Playwright và CI/CD.</p><div class="tags"><span>Secrets</span><span>Tests</span><span>CI/CD</span></div></div><a href="https://github.com/fastapi/full-stack-fastapi-template" target="_blank" rel="noopener">Mở GitHub ↗</a></article>
+      </div>
+    </section>
+
+    <section class="section labs-section" id="labs">
+      <div class="wrap"><div class="section-head"><div><p class="eyebrow">QA FAILURE LABS</p><h2>Đừng sửa ngay.<br>Hãy thu thập bằng chứng.</h2></div><p class="section-note">Mỗi lab có triệu chứng, thay đổi gây lỗi và câu hỏi điều tra. Chỉ mở đáp án sau khi bạn đã viết giả thuyết.</p></div><div class="lab-grid" id="labGrid"></div></div>
+    </section>
+
+    <section class="section wrap" id="commands">
+      <div class="section-head"><div><p class="eyebrow">COMMAND DECK</p><h2>Câu lệnh cần dùng,<br>không phải học thuộc.</h2></div><label class="search"><span>Tìm lệnh</span><input id="commandSearch" type="search" placeholder="logs, volume, inspect…"></label></div>
+      <div class="command-list" id="commandList"></div>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="wrap notes-layout"><div><p class="eyebrow">MY NOTES</p><h2>Ghi lại giả thuyết,<br>không chỉ kết quả.</h2><p>Ghi chú được lưu trong trình duyệt này. Gợi ý: triệu chứng → dữ kiện → giả thuyết → thử nghiệm → kết luận.</p><div class="note-prompts"><button data-prompt="Triệu chứng quan sát được:\n">Triệu chứng</button><button data-prompt="Giả thuyết của tôi:\n">Giả thuyết</button><button data-prompt="Lệnh / thử nghiệm đã chạy:\n">Thử nghiệm</button><button data-prompt="Root cause và cách ngăn tái diễn:\n">Root cause</button></div></div><div class="notebook"><div class="notebook-head"><span>docker-lab-notes.md</span><span id="saveStatus">Đã lưu</span></div><textarea id="notesArea" aria-label="Ghi chú học Docker" placeholder="# Nhật ký Docker của tôi&#10;&#10;Hôm nay tôi đã làm hỏng điều gì?&#10;Tín hiệu nào dẫn tôi đến root cause?"></textarea><button class="button secondary" id="exportNotes">Xuất ghi chú .txt</button></div></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><div><span class="brand-mark">DL</span><strong>DOCKER LAB</strong></div><p>Học trên OrbStack. Mang kiến thức sang Linux và CI/CD.</p><div class="footer-links"><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker Docs</a><a href="https://docs.orbstack.dev/" target="_blank" rel="noopener">OrbStack Docs</a></div></div></footer>
+
+  <dialog id="lessonDialog"><button class="dialog-close" aria-label="Đóng">×</button><div id="lessonContent"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép</div>
+  <script src="app.js?v=giao-trinh-20261210"></script>
+</body>
+</html>

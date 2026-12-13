@@ -155,7 +155,10 @@ function renderHome() {
         <p class="kicker">MACOS · ORBSTACK · KHOÁ 30 BÀI</p>
         <h1>Docker từ cơ bản đến dùng được trong công việc</h1>
         <p>Mỗi bài khoảng 60-90 phút. Bạn sẽ hiểu ứng dụng chạy ở đâu, kết nối ra sao, dữ liệu lưu chỗ nào và cách khoanh vùng sự cố bằng bằng chứng. Khoá học đi từ một web server đơn lẻ đến môi trường kiểm thử nhiều dịch vụ với CI.</p>
-        <a class="button solid" href="${lessonUrl(next?.d ?? 1)}">${complete.size && next ? 'Học tiếp bài ' + pad(next.d) : 'Bắt đầu bài 01'}</a>
+        <div class="hero-actions">
+          <a class="button solid" href="${lessonUrl(next?.d ?? 1)}">${complete.size && next ? 'Học tiếp bài ' + pad(next.d) : 'Bắt đầu bài 01'}</a>
+          <a class="button outline on-dark" href="https://github.com/nguyentrongoanh/docker-lab/blob/main/course/README.vi.md" target="_blank" rel="noopener">Chưa biết Docker là gì? → Beginner course</a>
+        </div>
       </div>
       <div class="hero-model" aria-label="Docker tạo container từ image">
         <span class="model-host">Mac · OrbStack</span>

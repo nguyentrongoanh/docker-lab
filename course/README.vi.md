@@ -27,7 +27,11 @@ Không yêu cầu bạn biết Linux, không yêu cầu bạn hiểu network, kh
 
 ## 🗺 Lộ trình
 
-Course có **14 module**. Thời gian học ước tính 60-90 phút/module. Tổng ~20-25 giờ nếu học đều.
+Course chia **2 Phase**, tổng **23 module** + cheat sheet + ROADMAP. Thời gian 60-120 phút/module. Phase 1 ~20-25 giờ, Phase 2 ~25-30 giờ.
+
+### Phase 1 — Nền tảng (module 00-12)
+
+Sau Phase 1 bạn **đi làm được** vai trò QA/SDET có Docker làm tool.
 
 | # | Module | Nội dung chính |
 | :---: | --- | --- |
@@ -44,7 +48,30 @@ Course có **14 module**. Thời gian học ước tính 60-90 phút/module. T�
 | 10 | [Playwright và ephemeral](10-playwright-va-ephemeral.vi.md) | Browser test trong container, chạy song song nhiều stack |
 | 11 | [CI pipeline](11-ci-pipeline.vi.md) | Build → start → test → cleanup trong GitHub Actions |
 | 12 | [Capstone & Playbook](12-capstone-va-playbook.vi.md) | Phá rồi sửa, viết incident report, playbook cá nhân |
-| – | [Cheat sheet](cheat-sheet.vi.md) | Danh sách lệnh tra cứu nhanh |
+
+### Phase 2 — Production-grade (module 13-22)
+
+Sau Phase 2 bạn **Docker expert level** — hiểu Docker trong production, không chỉ dev env.
+
+| # | Module | Nội dung chính |
+| :---: | --- | --- |
+| 13 | [Image optimization sâu](13-image-optimization.vi.md) | Distroless, scratch, multi-stage advanced, `dive`, 2GB → 50MB |
+| 14 | [BuildKit & buildx](14-buildkit-va-buildx.vi.md) | Cache mount, secret mount, multi-arch build (Mac M1 → x86 prod) |
+| 15 | [Image security](15-image-security.vi.md) | Trivy/Grype CVE scan, SBOM, cosign signing, SLSA, supply chain |
+| 16 | [Resource management](16-resource-management.vi.md) | CPU/memory limit, OOM debug (exit 137), cgroups, JVM gotcha |
+| 17 | [Rootless & user namespace](17-rootless-va-user-namespace.vi.md) | Chạy container không root, UID mapping, cap_add/drop, no privileged |
+| 18 | [Networking advanced](18-networking-advanced.vi.md) | Bridge vs host vs macvlan vs overlay, iptables, DNS deep, MTU debug |
+| 19 | [Storage & volume driver](19-storage-va-volume-driver.vi.md) | tmpfs, SELinux `:Z/:z`, NFS/cloud volume, DB backup patterns |
+| 20 | [Logging & observability](20-logging-va-observability.vi.md) | 12-factor logs, log driver, Loki + Grafana, cAdvisor, OpenTelemetry |
+| 21 | [Debug prod container](21-debug-prod-container.vi.md) | Distroless không bash: netshoot, nsenter, tcpdump, strace, Wireshark |
+| 22 | [CI/CD production-grade](22-ci-cd-production.vi.md) | OIDC auth, reusable workflow, matrix, cache sharing, canary/blue-green |
+
+### Tài liệu bổ trợ
+
+| File | Nội dung |
+| --- | --- |
+| [ROADMAP](ROADMAP.vi.md) | Bản đồ "từ docker-lab tới chuyên gia container" — gồm lộ trình Kubernetes, Platform, specialization |
+| [Cheat sheet](cheat-sheet.vi.md) | Danh sách lệnh tra cứu nhanh, cây quyết định debug, bảng an toàn |
 
 > [!TIP]
 > Không cần làm đúng thứ tự tuyệt đối, nhưng khuyến nghị **đọc 00 → 01 → 02 theo thứ tự**. Từ module 03 trở đi mỗi module có phần "Cần biết trước" ở đầu — nếu chưa có cái đó, quay lại module tương ứng.

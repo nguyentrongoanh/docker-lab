@@ -2,13 +2,20 @@
 
 Khoá học Docker tiếng Việt cho người mới trên macOS với OrbStack. Có **hai phiên bản**, chọn theo trình độ:
 
-## 📘 Beginner course — cho người chưa biết gì về Docker
+## 📘 Beginner → Expert course — cho người chưa biết gì tới Docker production-grade
 
 Nếu bạn là **QA manual tester** hoặc người **chưa từng code**, bắt đầu từ đây.
 
-**→ [course/README.vi.md](course/README.vi.md)** — 14 module, bắt đầu từ "Docker là gì", mọi thuật ngữ giải thích bằng analogy đời thường (hộp cơm, chung cư, công thức nấu ăn), scenario-first, lab chaos mô phỏng sự cố thực tế.
+**→ [course/README.vi.md](course/README.vi.md)** — **23 module** chia 2 Phase:
 
-Thời gian: ~20-25 giờ, 60-90 phút/module.
+- **Phase 1** (module 00-12): từ "Docker là gì" tới dùng Docker trong CI. Sau Phase 1 bạn đi làm QA/SDET có Docker làm tool.
+- **Phase 2** (module 13-22): Docker production-grade — image security, BuildKit, resource limits, rootless, debug distroless, CI/CD advanced. Sau Phase 2 bạn **Docker expert level**.
+
+Mọi thuật ngữ giải thích bằng analogy đời thường (hộp cơm, chung cư, công thức, hành lý máy bay, khách buffet). Scenario-first, lab chaos mô phỏng sự cố thực tế.
+
+Thời gian: Phase 1 ~20-25 giờ, Phase 2 ~25-30 giờ. Tổng ~50 giờ nếu học đều.
+
+**Muốn tiếp tục xa hơn (Kubernetes, Platform)?** Xem [course/ROADMAP.vi.md](course/ROADMAP.vi.md) — lộ trình đầy đủ từ docker-lab tới chuyên gia container.
 
 ## 🧪 Interactive web course — cho người đã quen command line
 
@@ -45,6 +52,12 @@ Hai phiên bản **song song**, cùng kiến thức nhưng tiếp cận khác nh
 - OrbStack — [cài tại orbstack.dev](https://orbstack.dev/download)
 - Terminal cơ bản (biết `cd`, `ls`, copy-paste)
 - Trình duyệt web
+
+## 🎓 Sister repo: k8s-lab
+
+Sau khi hoàn thành Phase 1 docker-lab, nếu muốn học Kubernetes:
+
+**→ [k8s-lab](https://github.com/nguyentrongoanh/k8s-lab)** — cùng format `.vi.md`, cùng style analogy + chaos lab. 12 module từ "K8s là gì" tới Helm, HPA, chuẩn bị CKAD.
 
 ## 📝 Giấy phép
 

@@ -163,3 +163,7 @@ textarea { display: block; width: 100%; padding: 10px; border: 1px solid #a0b5a8
   .lesson-sections { gap: 6px 13px; }
   .concept-map { grid-template-columns: 1fr; }
 }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hero-actions .button.on-dark { background: transparent; color: #fff; border-color: rgba(214, 245, 171, .5); }
+.hero-actions .button.on-dark:hover { background: rgba(214, 245, 171, .1); border-color: #d6f5ab; }
